@@ -1,0 +1,32 @@
+{
+  "name": "autopilot",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Run and inspect resumable AI development tasks locally",
+  "type": "module",
+  "bin": { "autopilot": "dist/cli.js" },
+  "files": [
+    "dist",
+    "docs/acceptance.md",
+    "docs/architecture.md",
+    "docs/evolution.md",
+    "docs/retrospective.md",
+    "docs/runtime.md",
+    "docs/workflow.md",
+    "docs/images/workflow.jpg",
+    "docs/images/poster-demo.png",
+    "examples"
+  ],
+  "engines": { "node": ">=24.12.0" },
+  "devDependencies": {
+    "@types/node": "25.6.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build && node scripts/check-dist.mjs",
+    "test": "node --test test/*.test.mjs",
+    "ci": "npm run build && npm test && node scripts/install-test.mjs"
+  }
+}

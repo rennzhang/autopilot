@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.autopilot/
+*.tgz
+/poster/
+/docs/images/monitor.png
+/docs/images/model-stages.png
+/docs/images/retrospective.png
+.DS_Store

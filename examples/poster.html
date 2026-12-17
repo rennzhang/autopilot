@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交付复盘</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #29251f;
+  background: #faf6eb;
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+}
+main { max-width: 440px; margin: auto; padding: 23px 25px 22px }
+header, footer { display: flex; align-items: center; justify-content: space-between }
+header { font-size: 12px; font-weight: 600; letter-spacing: 1px }
+header b { display: flex; align-items: center; gap: 7px; font: bold 20px Georgia, serif; letter-spacing: -.6px }
+.logo { display: inline-block; transform: rotate(-15deg); color: #cf4e2b; font: bold 27px/1 Georgia }
+h1 {
+  margin: 27px 0 0;
+  font: 900 39px/1.25 "Songti SC", "Noto Serif SC", serif;
+  letter-spacing: .5px;
+}
+em { color: #bf4525; font-style: normal; position: relative }
+em::after {
+  content: ""; position: absolute; inset: auto -4px -8px;
+  height: 7px; border-top: 2px solid #cf4e2b; border-radius: 50%; transform: rotate(-1deg);
+}
+figure { position: relative; margin: 9px 0 0; height: 225px }
+figure * { position: absolute }
+.shadow {
+  bottom: 21px; left: 7px; width: 300px; height: 20px; background: #d8c9aa;
+  border-radius: 50%; transform: rotate(1deg); opacity: .66;
+}
+.computer {
+  left: 23px; bottom: 37px; width: 130px; height: 139px;
+  background: #f2dfb8; border: 2px solid; border-radius: 12px 12px 8px 8px;
+  box-shadow: inset 3px 3px #fff8d9, inset -3px -3px #ceb489;
+  transform: rotate(-5deg);
+}
+.side {
+  top: 3px; left: 120px; width: 36px; height: 136px;
+  background: #c2a575; border: 2px solid; border-radius: 5px 10px 6px 5px;
+  transform: skewY(17deg); z-index: -1;
+}
+.side::after {
+  content: ""; position: absolute; inset: 14px 5px auto 10px; height: 32px;
+  background: repeating-linear-gradient(90deg,#40382b 0 2px,transparent 2px 5px);
+}
+.screen {
+  inset: 12px 11px 36px; border-radius: 12px; border: 2px solid;
+  background: repeating-linear-gradient(#0000 0 3px,#25492b0e 3px 4px), #bbd6ac;
+  box-shadow: inset 0 4px #789372, inset 3px 0 #96af8e, 1px 2px #fff7d5;
+}
+.eye { width: 8px; height: 17px; background: #29251f; border-radius: 5px; top: 25px; left: 29px }
+.eye + .eye { left: 62px }
+.smile { top: 43px; left: 38px; width: 25px; height: 12px; border: 3px solid; border-top: 0; border-radius: 0 0 30px 30px }
+.cheek { background: #e99471; width: 13px; height: 7px; border-radius: 50%; top: 46px; left: 15px; box-shadow: 57px 0 #e99471 }
+.slot { right: 13px; bottom: 18px; width: 45px; height: 5px; border-radius: 4px; background: #362c21 }
+.light { bottom: 14px; left: 14px; background: #f77d43; border: 1.5px solid; height: 10px; width: 10px; border-radius: 2px }
+.keys {
+  bottom: 18px; left: 10px; width: 136px; height: 29px;
+  background: #f7e7c7; border: 2px solid; border-radius: 5px;
+  transform: skewX(-25deg) rotate(-3deg); box-shadow: 2px 3px #be9e6a, 3px 5px #29251f;
+}
+.keys::before {
+  content: ""; position: absolute; inset: 4px 6px;
+  background: repeating-linear-gradient(#0000 0 4px,#f7e7c7 4px 6px),
+    repeating-linear-gradient(90deg,#826949 0 8px,#f7e7c7 8px 11px);
+}
+.bubble {
+  top: 13px; right: -3px; padding: 13px 16px;
+  font: bold 19px/1.3 Menlo, monospace; letter-spacing: -.95px;
+  border: 2px solid; border-radius: 20px; background: #fffef8; transform: rotate(4deg);
+  box-shadow: 2px 3px #29251f;
+}
+.bubble::after {
+  content: ""; bottom: -11px; left: 21px; position: absolute;
+  width: 19px; height: 19px; background: #fffef8; border: solid #29251f; border-width: 0 0 2px 2px;
+  transform: skew(-21deg) rotate(-30deg);
+}
+.ticket {
+  right: 12px; bottom: 29px; width: 113px;
+  color: #fff8e8; background: #d75332; border-radius: 7px; transform: rotate(9deg);
+  text-align: center; padding: 5px 4px 7px; box-shadow: 1px 3px #772c1c, 2px 6px 3px #422e111c;
+  font: 800 11px/1.5 "Helvetica Neue", sans-serif; letter-spacing: 1.5px;
+}
+.ticket b { display: block; position: static; background: #fff9ea; color: #282722; font: italic bold 33px/1.35 Georgia; letter-spacing: -1px }
+.star { font-size: 26px; color: #d85226; top: 12px; left: 14px }
+.star.small { font-size: 16px; top: 94px; left: auto; right: 30px; color: #818644 }
+p { margin: 0; font-size: 15px; line-height: 1.75; text-wrap: pretty }
+section { margin: 20px 0; background: #2d2b25; color: #fff9eb; padding: 17px 20px 18px; border-radius: 13px }
+code { display: block; font: 14px/1.6 Menlo, monospace }
+code b { color: #b8d7a1 }
+section div { display: grid; grid-template-columns: 1fr auto 1fr; gap: 13px; align-items: end; margin-top: 12px }
+section span { color: #e5ddcf; font-size: 12px }
+section strong { display: block; font: bold 16px/1.2 Menlo, monospace; color: #ffab86; margin-top: 4px; letter-spacing: -.6px }
+section span:last-child strong { color: #b8d7a1 }
+section i { font: 18px/1.2 system-ui; color: #c3bbad }
+footer { font-size: 11px; color: #756855; margin-top: 21px; border-top: 1px solid #c9bfa9; padding-top: 13px }
+</style>
+<main>
+  <header><b><span class="logo">✳</span>Autopilot</b>开发复盘</header>
+  <h1>测试通过了，<br>却<em>叫错了名字</em>。</h1>
+  <figure aria-label="一台微笑的电脑向戴着 Ada 名牌的人说 Hello World">
+    <div class="shadow"></div>
+    <span class="star">✦</span><span class="star small">✦</span>
+    <div class="computer">
+      <div class="side"></div>
+      <div class="screen"><i class="eye"></i><i class="eye"></i><i class="smile"></i><i class="cheek"></i></div>
+      <div class="light"></div><div class="slot"></div>
+    </div>
+    <div class="keys"></div>
+    <div class="bubble">Hello World</div>
+    <div class="ticket">MY NAME IS<b>Ada</b></div>
+  </figure>
+  <p>测试只跑了没传姓名的情况。哪怕程序永远输出 Hello World，也能通过。</p>
+  <section>
+    <code><b>›</b> node hello.mjs Ada</code>
+    <div>
+      <span>修复前<strong>Hello World</strong></span>
+      <i>→</i>
+      <span>修复后<strong>Hello Ada</strong></span>
+    </div>
+  </section>
+  <p>评审发现程序漏读了姓名。下次验收新参数，先找一条能让旧实现失败的用例。</p>
+  <footer>命令行问候示例<span>2 次评审 · 1 次打回</span></footer>
+</main>
+</html>
